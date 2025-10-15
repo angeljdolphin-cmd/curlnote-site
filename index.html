@@ -1,0 +1,550 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>CurlNote – Your Scalp Journal for Black Women</title>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --plum:#4B2E4C;
+      --lav:#EEDFF1;
+      --orchid:#C79BD3;
+      --cream:#FFF7FB;
+      --ink:#1E1020;
+      --muted:#6e5a73;
+      --ring: 0 0 0 3px rgba(75,46,76,.18);
+      --radius:14px;
+    }
+    *{box-sizing:border-box}
+    html,body{margin:0;padding:0;background:var(--lav);color:var(--ink);font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,"Helvetica Neue",Arial,sans-serif}
+    a{color:var(--plum);text-decoration:none}
+    a:hover{text-decoration:underline}
+    .wrap{max-width:1120px;margin:0 auto;padding:0 16px}
+    header{
+      position:sticky;top:0;z-index:10;
+      backdrop-filter:saturate(180%) blur(10px);
+      background:color-mix(in hsl, var(--lav) 88%, white);
+      border-bottom:1px solid #e6d7ea;
+    }
+    .nav{display:flex;align-items:center;justify-content:space-between;padding:14px 0}
+    .brand{display:flex;align-items:center;gap:10px}
+    .nav a{font-weight:600;margin:0 8px}
+    .cta{
+      display:inline-flex;align-items:center;gap:8px;
+      padding:10px 16px;border-radius:999px;background:var(--plum);color:#fff;border:2px solid var(--plum)
+    }
+    .cta.secondary{background:transparent;color:var(--plum)}
+    .cta:focus-visible{outline:none;box-shadow:var(--ring)}
+
+    /* HERO */
+    .hero{padding:48px 0 28px}
+    .hero .grid{display:grid;gap:26px;grid-template-columns:1fr}
+    @media(min-width:880px){.hero .grid{grid-template-columns:1.1fr .9fr;align-items:center}}
+    .kicker{display:inline-block;font-weight:700;color:var(--plum);background:#f6ecfa;border:1px solid #e4cfee;padding:6px 10px;border-radius:999px}
+    .h1{
+      font-family:"DM Serif Display",serif;font-weight:400;font-size:42px;line-height:1.06;margin:14px 0 10px;color:var(--plum)
+    }
+    @media(min-width:880px){.h1{font-size:56px}}
+    .sub{font-size:17px;color:var(--muted);max-width:50ch}
+    .hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin:18px 0 4px}
+    .device{
+      background:linear-gradient(180deg,#fff, var(--cream));
+      border:1px solid #ead6ee;border-radius:28px;padding:18px;box-shadow:0 16px 40px rgba(75,46,76,.15)
+    }
+    .mock{
+      height:520px;border-radius:18px;background:
+        radial-gradient(180% 120% at 20% 0%, #fff 0%, #f8f1fb 40%, #efdff5 100%);
+      border:1px solid #ead6ee;padding:16px;display:grid;grid-template-rows:auto 1fr;gap:12px
+    }
+    .mock .bar{height:12px;width:38%;background:#e9d9f0;border-radius:999px}
+    .mock-card{
+      background:#fff;border:1px solid #efdef3;border-radius:14px;padding:14px;margin-bottom:10px
+    }
+    .badge{font-weight:700;color:#fff;background:var(--plum);padding:3px 8px;border-radius:999px;font-size:12px}
+
+    /* SECTIONS */
+    section{padding:36px 0}
+    .section-title{font:700 20px/1.2 Inter, sans-serif;color:var(--plum);margin:0 0 14px}
+    .cards{display:grid;grid-template-columns:1fr;gap:14px}
+    @media(min-width:720px){.cards{grid-template-columns:repeat(3,1fr)}}
+    .card{
+      background:var(--cream);border:1px solid #ead6ee;border-radius:16px;padding:16px
+    }
+    .feat{display:flex;gap:10px;align-items:flex-start}
+    .dot{width:10px;height:10px;border-radius:50%;background:var(--plum);margin-top:6px;flex:0 0 auto}
+    .quote{
+      background:#fff;border:1px solid #efdef3;border-radius:16px;padding:20px;color:var(--plum);
+      box-shadow:0 10px 26px rgba(75,46,76,.08)
+    }
+    .cta-strip{
+      background:linear-gradient(180deg,#f6ecfa,#efe2f6);
+      border:1px solid #ead6ee;border-radius:20px;padding:22px;text-align:center
+    }
+    footer{padding:30px 0 50px;color:#745b78}
+    .footer-links{display:flex;gap:16px;flex-wrap:wrap}
+
+    /* JOURNAL PREVIEW */
+    .timeline{display:grid;gap:12px}
+    .entry{background:#fff;border:1px solid #efdef3;border-radius:14px;padding:14px}
+    .meta{font-size:13px;color:#6f5a74}
+    .chips{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
+    .chip{padding:6px 10px;border-radius:999px;border:1px solid #e6d7ea;background:#fff;font-size:13px}
+
+    /* SIMPLE “TRACKER” FORM MOCK */
+    .form{background:#fff;border:1px solid #efdef3;border-radius:16px;padding:16px}
+    .row{display:grid;gap:10px}
+    @media(min-width:720px){.row.cols-2{grid-template-columns:1fr 1fr}}
+    label{font-weight:600;color:var(--plum);font-size:14px}
+    input[type="text"],input[type="date"],select,textarea{
+      width:100%;padding:12px 12px;border-radius:12px;border:1px solid #e2cfe8;background:#fff;
+      font:inherit
+    }
+    input:focus,select:focus,textarea:focus{outline:none;box-shadow:var(--ring);border-color:#caa9d6}
+    .scale{display:flex;gap:8px;flex-wrap:wrap}
+    .pill{padding:8px 12px;border-radius:999px;border:1px solid #e2cfe8;background:#fff;cursor:pointer}
+
+    /* INSIGHTS */
+    #insights .charts{display:grid;gap:14px}
+    @media(min-width:900px){#insights .charts{grid-template-columns:1.2fr .8fr}}
+    .chart, .compare{
+      background:#fff;border:1px solid #efdef3;border-radius:16px;padding:14px
+    }
+    .compare-grid{display:grid;gap:8px}
+    @media(min-width:760px){.compare-grid{grid-template-columns:1fr 1fr}}
+    .ph{
+      background:repeating-linear-gradient(45deg,#f5ebf9,#f5ebf9 8px,#efe2f6 8px,#efe2f6 16px);
+      border:1px dashed #d9c3e3;border-radius:12px;height:220px;display:flex;align-items:center;justify-content:center;
+      color:#6e5a73;font-weight:600
+    }
+
+    /* COMMUNITY */
+    .community-grid{display:grid;gap:14px}
+    @media(min-width:820px){.community-grid{grid-template-columns:1fr .8fr}}
+    .thread, .composer, .guidelines{
+      background:#fff;border:1px solid #efdef3;border-radius:16px;padding:16px
+    }
+    .thread .title{font-weight:700;color:var(--plum);margin:0 0 6px}
+    .thread .meta{font-size:12px;color:#6f5a74;margin-bottom:8px}
+    .thread .body{font-size:14px;color:#3b2a40}
+    .tags{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
+    .tag{font-size:12px;padding:6px 10px;border:1px solid #e6d7ea;border-radius:999px;background:#fff}
+    .actions{display:flex;gap:10px;margin-top:10px}
+    .btn{padding:8px 12px;border-radius:999px;border:1px solid #e2cfe8;background:#fff;cursor:pointer}
+    .btn.primary{background:var(--plum);color:#fff;border-color:var(--plum)}
+    .input, .textarea, .select{
+      width:100%;padding:12px;border:1px solid #e2cfe8;border-radius:12px;background:#fff;font:inherit
+    }
+    .input:focus,.textarea:focus,.select:focus{outline:none;box-shadow:var(--ring);border-color:#caa9d6}
+    .sidebar h4{margin:0 0 10px;color:var(--plum)}
+    .badge-small{display:inline-block;background:#f6ecfa;border:1px solid #e4cfee;color:var(--plum);
+      font-size:12px;font-weight:700;border-radius:999px;padding:4px 8px}
+
+    /* Inline SVG logo sizing */
+    .logo-wrap{display:flex;align-items:center;gap:10px}
+    .wordmark{height:28px}
+    @media(min-width:720px){.wordmark{height:32px}}
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <header>
+    <div class="wrap nav">
+      <div class="brand">
+        <div class="logo-wrap" aria-label="CurlNote">
+          <svg class="wordmark" viewBox="0 0 380 64" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title">
+            <title id="title">CurlNote</title>
+            <defs>
+              <linearGradient id="lavGrad" x1="0" y1="0" x2="380" y2="64" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#C79BD3"/><stop offset="1" stop-color="#4B2E4C"/>
+              </linearGradient>
+            </defs>
+            <text x="0" y="45" font-family="DM Serif Display, serif" font-size="42" fill="url(#lavGrad)" letter-spacing=".5">
+              Curl<tspan dx="4">Note</tspan>
+            </text>
+          </svg>
+        </div>
+      </div>
+      <nav>
+        <a href="#how">How it works</a>
+        <a href="#features">Features</a>
+        <a href="#tracker">Daily Log</a>
+        <a href="#insights">Insights</a>
+        <a href="#community">Community</a>
+        <a href="#privacy">Privacy</a>
+        <a class="cta" href="#tracker">Join Beta</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="wrap grid">
+      <div>
+        <span class="kicker">Scalp tracking for Black women</span>
+        <h2 class="h1">Your scalp journal—simple, private, consistent.</h2>
+        <p class="sub">Track redness, itch, flaking, shedding, and styles. Compare photos by area and see your progress week by week—built with CCCA, AGA, and seb derm in mind.</p>
+        <div class="hero-actions">
+          <a class="cta" href="#tracker">Start tracking</a>
+          <a class="cta secondary" href="#how">See how it works</a>
+        </div>
+      </div>
+
+      <div class="device" aria-hidden="true">
+        <div class="mock">
+          <div class="bar"></div>
+          <div>
+            <div class="mock-card">
+              <div class="badge">Daily Log</div>
+              <p style="margin:8px 0 0">Crown • Frontal • Temporal</p>
+              <div class="chips">
+                <span class="chip">Redness: 2</span>
+                <span class="chip">Itch: 6</span>
+                <span class="chip">Flaking: 1</span>
+              </div>
+            </div>
+            <div class="mock-card">
+              <strong>Today’s style</strong>
+              <p class="meta">Protective (twists) • 10/14</p>
+            </div>
+            <div class="mock-card">
+              <strong>Compare</strong>
+              <p class="meta">Crown – Week 2 vs Week 6</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS -->
+  <section id="how">
+    <div class="wrap">
+      <h3 class="section-title">How it works</h3>
+      <div class="cards">
+        <div class="card feat"><div class="dot"></div><div><strong>1) Snap photos by area</strong><br><span class="meta">Arm’s length (12–18”), natural light, same spot each time.</span></div></div>
+        <div class="card feat"><div class="dot"></div><div><strong>2) Log symptoms & style</strong><br><span class="meta">Redness, itch, flaking, tenderness + hairstyles & products.</span></div></div>
+        <div class="card feat"><div class="dot"></div><div><strong>3) See trends weekly</strong><br><span class="meta">Charts + side-by-side comparisons to spot triggers and progress.</span></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURES -->
+  <section id="features">
+    <div class="wrap">
+      <h3 class="section-title">Designed for real scalp journeys</h3>
+      <div class="cards">
+        <div class="card"><strong>Symptom scoring</strong><p class="meta">0–4 for redness/flaking, 0–10 for itch/tenderness—ready for graphs.</p></div>
+        <div class="card"><strong>Private photo compare</strong><p class="meta">Crown, frontal, midline, temporal/edges, occipital, nape.</p></div>
+        <div class="card"><strong>Styles & products</strong><p class="meta">Track protective styles, heat, relaxers/texlax, dye, and reactions.</p></div>
+      </div>
+      <div style="height:12px"></div>
+      <div class="quote">“I finally see what triggers my flares—and what actually helps.” — Beta tester</div>
+      <div style="height:14px"></div>
+      <div class="cta-strip">
+        Ready to start your scalp journey? <br />
+        <a class="cta" href="#tracker" style="margin-top:10px;display:inline-flex">Join the Free Beta</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- TRACKER -->
+  <section id="tracker">
+    <div class="wrap">
+      <h3 class="section-title">Daily Scalp Log (Mock)</h3>
+      <div class="form">
+        <div class="row cols-2">
+          <div>
+            <label for="date">Date</label>
+            <input id="date" type="date" placeholder="YYYY-MM-DD" />
+          </div>
+          <div>
+            <label for="user">Username</label>
+            <input id="user" type="text" placeholder="Your handle" />
+          </div>
+        </div>
+
+        <div class="row" style="margin-top:12px">
+          <label>Scalp areas</label>
+          <div class="chips">
+            <span class="chip">Crown</span><span class="chip">Frontal</span><span class="chip">Midline</span>
+            <span class="chip">Temporal/Edges</span><span class="chip">Occipital</span><span class="chip">Nape</span>
+          </div>
+        </div>
+
+        <div class="row cols-2" style="margin-top:6px">
+          <div>
+            <label>Redness (0–4)</label>
+            <div class="scale"><span class="pill">0</span><span class="pill">1</span><span class="pill">2</span><span class="pill">3</span><span class="pill">4</span></div>
+          </div>
+          <div>
+            <label>Flaking (0–4)</label>
+            <div class="scale"><span class="pill">0</span><span class="pill">1</span><span class="pill">2</span><span class="pill">3</span><span class="pill">4</span></div>
+          </div>
+        </div>
+
+        <div class="row cols-2" style="margin-top:6px">
+          <div>
+            <label>Itching (0–10)</label>
+            <div class="scale">
+              <span class="pill">0</span><span class="pill">1</span><span class="pill">2</span><span class="pill">3</span><span class="pill">4</span>
+              <span class="pill">5</span><span class="pill">6</span><span class="pill">7</span><span class="pill">8</span><span class="pill">9</span><span class="pill">10</span>
+            </div>
+          </div>
+          <div>
+            <label>Tenderness (0–10)</label>
+            <div class="scale">
+              <span class="pill">0</span><span class="pill">1</span><span class="pill">2</span><span class="pill">3</span><span class="pill">4</span>
+              <span class="pill">5</span><span class="pill">6</span><span class="pill">7</span><span class="pill">8</span><span class="pill">9</span><span class="pill">10</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="row cols-2" style="margin-top:6px">
+          <div>
+            <label for="shed">Shedding</label>
+            <select id="shed">
+              <option>None</option><option>A little</option><option>Moderate</option><option>A lot</option>
+            </select>
+          </div>
+          <div>
+            <label for="style">Today’s hairstyle</label>
+            <select id="style">
+              <option>Loose/Natural</option><option>Protective (twists/braids)</option><option>Wig</option>
+              <option>Weave/Sew-in</option><option>Silk press/Heat</option><option>Relaxer/Texlax</option><option>Dye/Color</option><option>Other</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="row" style="margin-top:6px">
+          <label for="products">Products used today</label>
+          <input id="products" type="text" placeholder="Add products… (comma separated)" />
+        </div>
+
+        <div class="row" style="margin-top:6px">
+          <label for="notes">Notes / potential triggers</label>
+          <textarea id="notes" rows="4" placeholder="Tightness, new product, heat, stress, hormonal changes…"></textarea>
+        </div>
+
+        <div class="row" style="margin-top:10px">
+          <label><input type="checkbox" /> I understand this is for tracking & education only. <a href="#privacy">Privacy</a></label>
+        </div>
+
+        <div class="row" style="margin-top:12px">
+          <a href="#" class="cta">Save Entry (Mock)</a>
+          <a href="#journal" class="cta secondary">View Journal</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- INSIGHTS (MOCK) -->
+  <section id="insights">
+    <div class="wrap">
+      <h3 class="section-title">Progress Insights (Mock)</h3>
+      <p class="meta">Preview how your data will look once entries are logged.</p>
+
+      <div class="charts">
+        <div class="chart">
+          <strong style="display:block;margin-bottom:8px;color:var(--plum)">Weekly Trends: Itch & Redness</strong>
+          <svg viewBox="0 0 560 220" width="100%" height="220" aria-label="Trend lines">
+            <rect x="0" y="0" width="560" height="220" fill="#FFF" rx="12" />
+            <g stroke="#efdef3" stroke-width="1">
+              <line x1="40" y1="30" x2="40" y2="190"/>
+              <line x1="120" y1="30" x2="120" y2="190"/>
+              <line x1="200" y1="30" x2="200" y2="190"/>
+              <line x1="280" y1="30" x2="280" y2="190"/>
+              <line x1="360" y1="30" x2="360" y2="190"/>
+              <line x1="440" y1="30" x2="440" y2="190"/>
+              <line x1="520" y1="30" x2="520" y2="190"/>
+              <line x1="40" y1="190" x2="520" y2="190"/>
+              <line x1="40" y1="150" x2="520" y2="150"/>
+              <line x1="40" y1="110" x2="520" y2="110"/>
+              <line x1="40" y1="70" x2="520" y2="70"/>
+              <line x1="40" y1="30" x2="520" y2="30"/>
+            </g>
+            <polyline fill="none" stroke="#4B2E4C" stroke-width="3"
+              points="40,160 120,140 200,150 280,120 360,100 440,110 520,90"/>
+            <polyline fill="none" stroke="#C79BD3" stroke-width="3"
+              points="40,150 120,155 200,140 280,130 360,115 440,100 520,105"/>
+            <circle cx="70" cy="205" r="5" fill="#4B2E4C"/><text x="82" y="210" font-size="12" fill="#4B2E4C">Redness</text>
+            <circle cx="160" cy="205" r="5" fill="#C79BD3"/><text x="172" y="210" font-size="12" fill="#6f5a74">Itch</text>
+          </svg>
+        </div>
+
+        <div class="chart">
+          <strong style="display:block;margin-bottom:8px;color:var(--plum)">Avg Redness by Hairstyle</strong>
+          <svg viewBox="0 0 480 220" width="100%" height="220" aria-label="Bar chart">
+            <rect x="0" y="0" width="480" height="220" fill="#FFF" rx="12" />
+            <g stroke="#efdef3"><line x1="60" y1="180" x2="420" y2="180"/></g>
+            <rect x="80" y="120" width="36" height="60" fill="#4B2E4C" rx="6"/>
+            <rect x="160" y="90" width="36" height="90" fill="#C79BD3" rx="6"/>
+            <rect x="240" y="70" width="36" height="110" fill="#4B2E4C" rx="6"/>
+            <rect x="320" y="100" width="36" height="80" fill="#C79BD3" rx="6"/>
+            <text x="78" y="200" font-size="12" fill="#6f5a74">Loose</text>
+            <text x="154" y="200" font-size="12" fill="#6f5a74">Protect.</text>
+            <text x="240" y="200" font-size="12" fill="#6f5a74">Wig</text>
+            <text x="320" y="200" font-size="12" fill="#6f5a74">Weave</text>
+          </svg>
+        </div>
+      </div>
+
+      <div class="compare" style="margin-top:14px">
+        <strong style="display:block;margin-bottom:8px;color:var(--plum)">Photo Compare</strong>
+        <div class="compare-grid">
+          <div class="ph">Crown — Week 1</div>
+          <div class="ph">Crown — Week 6</div>
+        </div>
+        <p class="meta" style="margin-top:8px">Tip: keep distance and lighting consistent for best comparisons.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- COMMUNITY -->
+  <section id="community">
+    <div class="wrap">
+      <h3 class="section-title">Community & Support</h3>
+      <p class="meta">A safe space to share experiences, tips, and encouragement. Be kind. No medical advice.</p>
+
+      <div class="community-grid">
+        <div class="left">
+          <div class="composer" style="margin-bottom:14px">
+            <div style="display:grid;gap:10px">
+              <input class="input" type="text" placeholder="Post title (e.g., 'Protective styles that don’t irritate edges')" />
+              <select class="select">
+                <option>#General Support</option>
+                <option>#CCCA</option>
+                <option>#AndrogenicAlopecia</option>
+                <option>#SebDerm</option>
+                <option>#Products</option>
+                <option>#Photos</option>
+              </select>
+              <textarea class="textarea" rows="4" placeholder="Share your question, routine, or progress…"></textarea>
+              <div class="actions">
+                <button class="btn primary">Post (Mock)</button>
+                <button class="btn">Attach Photo (Mock)</button>
+              </div>
+            </div>
+          </div>
+
+          <article class="thread">
+            <h4 class="title">What styles reduced my redness score (CCCA)</h4>
+            <div class="meta">by @Nia • 2h ago • 12 replies</div>
+            <div class="tags">
+              <span class="tag">#CCCA</span><span class="tag">#ProtectiveStyles</span><span class="tag">#Tips</span>
+            </div>
+            <p class="body">Switching from tight stitch braids to chunky twists + avoiding edge tension dropped my redness from 3 → 1 over 3 weeks.</p>
+            <div class="actions">
+              <button class="btn">Like</button>
+              <button class="btn">Reply</button>
+            </div>
+          </article>
+
+          <article class="thread" style="margin-top:14px">
+            <h4 class="title">Seb derm flare after wig band — what helped?</h4>
+            <div class="meta">by @Imani • 1d ago • 7 replies</div>
+            <div class="tags">
+              <span class="tag">#SebDerm</span><span class="tag">#Products</span>
+            </div>
+            <p class="body">Ketoconazole wash day + loosening the band helped. Anyone try alternating with zinc pyrithione?</p>
+            <div class="actions">
+              <button class="btn">Like</button>
+              <button class="btn">Reply</button>
+            </div>
+          </article>
+
+          <article class="thread" style="margin-top:14px">
+            <h4 class="title">AGA shedding spike after stress — normal?</h4>
+            <div class="meta">by @Jade • 3d ago • 19 replies</div>
+            <div class="tags">
+              <span class="tag">#AndrogenicAlopecia</span><span class="tag">#Shedding</span>
+            </div>
+            <p class="body">Had a rough week and my shed level went from ‘a little’ to ‘a lot’. Did anyone else notice stress → shedding patterns?</p>
+            <div class="actions">
+              <button class="btn">Like</button>
+              <button class="btn">Reply</button>
+            </div>
+          </article>
+        </div>
+
+        <aside class="sidebar">
+          <div class="guidelines">
+            <h4>Community Guidelines</h4>
+            <ul class="meta" style="padding-left:18px;line-height:1.6">
+              <li>Be respectful; this is a healing space.</li>
+              <li>No diagnosis or medical advice. Share experiences only.</li>
+              <li>Blur/crop faces; post scalp photos only with consent.</li>
+              <li>Use tags so others can find your post (e.g., #CCCA, #SebDerm).</li>
+            </ul>
+            <span class="badge-small">Beta space</span>
+          </div>
+
+          <div class="guidelines" style="margin-top:14px">
+            <h4>Popular Tags</h4>
+            <div class="tags">
+              <span class="tag">#CCCA</span><span class="tag">#SebDerm</span>
+              <span class="tag">#Products</span><span class="tag">#ProtectiveStyles</span>
+              <span class="tag">#Photos</span>
+            </div>
+          </div>
+
+          <div class="guidelines" style="margin-top:14px">
+            <h4>Moderator Note</h4>
+            <p class="meta">Posts are community-moderated during beta. Report concerns to support@curlnote.com.</p>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- JOURNAL PREVIEW -->
+  <section id="journal">
+    <div class="wrap">
+      <h3 class="section-title">Journal (Preview)</h3>
+      <div class="timeline">
+        <div class="entry">
+          <strong>Oct 14</strong> — Crown, Frontal
+          <div class="chips">
+            <span class="chip">Redness 2</span><span class="chip">Itch 6</span><span class="chip">Flake 1</span>
+            <span class="chip">Style: Twists</span>
+          </div>
+          <p class="meta">Products: Ketoconazole shampoo, Light oil. Notes: Mild soreness, better after wash.</p>
+        </div>
+        <div class="entry">
+          <strong>Oct 7</strong> — Temporal/Edges
+          <div class="chips">
+            <span class="chip">Redness 3</span><span class="chip">Itch 7</span><span class="chip">Flake 2</span>
+            <span class="chip">Style: Wig</span>
+          </div>
+          <p class="meta">Notes: Tight band → irritation. Switched to looser fit.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRIVACY -->
+  <section id="privacy">
+    <div class="wrap">
+      <h3 class="section-title">Privacy & Data</h3>
+      <p class="meta">Your photos and responses are stored securely and used only to test and improve CurlNote. They’re never shared publicly or used in marketing without your written consent. You can request deletion at any time.</p>
+    </div>
+  </section>
+
+  <footer>
+    <div class="wrap">
+      <div class="footer-links">
+        <a href="#about">About</a>
+        <a href="#privacy">Privacy</a>
+        <a href="#contact">Contact</a>
+      </div>
+      <p style="margin-top:8px">© <span id="yr"></span> CurlNote</p>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById('yr').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
